@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secure Terminal</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:#00ff00;
+font-family:monospace;
+overflow:hidden;
+}
+
+#terminal{
+position:absolute;
+top:20px;
+left:20px;
+font-size:18px;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+}
+
+.progress{
+width:300px;
+border:1px solid #00ff00;
+margin-top:10px;
+}
+
+.bar{
+height:20px;
+width:0%;
+background:#00ff00;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="terminal"></div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<script>
+
+var text = [
+"Inicializando terminal...",
+"Conectando ao servidor...",
+"IP localizado...",
+"Quebrando firewall...",
+"Acessando banco de dados...",
+"Download de arquivos iniciado...",
+"Acesso total obtido."
+];
+
+var i = 0;
+var j = 0;
+
+function escrever(){
+
+if(i < text.length){
+
+if(j < text[i].length){
+
+document.getElementById("terminal").innerHTML += text[i].charAt(j);
+j++;
+
+setTimeout(escrever,40);
+
+}else{
+
+document.getElementById("terminal").innerHTML += "<br>";
+j = 0;
+i++;
+
+setTimeout(escrever,600);
+
+}
+
+}
+
+}
+
+escrever();
+
+
+
+var bar = document.getElementById("bar");
+var width = 0;
+
+function load(){
+
+if(width >= 100){
+
+clearInterval(id);
+
+}else{
+
+width++;
+bar.style.width = width + "%";
+
+}
+
+}
+
+var id = setInterval(load,80);
+
+
+
+var canvas = document.getElementById("matrix");
+var ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+var letters = "01";
+letters = letters.split("");
+
+var fontSize = 14;
+var columns = canvas.width/fontSize;
+
+var drops = [];
+
+for(var x = 0; x < columns; x++)
+drops[x] = 1;
+
+function draw(){
+
+ctx.fillStyle = "rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle = "#0F0";
+ctx.font = fontSize + "px monospace";
+
+for(var i = 0; i < drops.length; i++){
+
+var text = letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize > canvas.height && Math.random() > 0.975)
+drops[i] = 0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,33);
+
+</script>
+
+</body>
+</html>
